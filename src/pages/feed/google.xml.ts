@@ -51,6 +51,9 @@ interface Linha {
   v_sku: string | null;
   v_gtin: string | null;
   v_weight: number | null;
+  v_image_key: string | null;
+  categoria: string | null;
+  extras: string | null;
 }
 
 export const GET: APIRoute = async ({ request }) => {
@@ -65,9 +68,15 @@ export const GET: APIRoute = async ({ request }) => {
     `SELECT p.id, p.public_id, p.name, p.slug, p.description, p.price_cents, p.stock, p.image_key,
             p.weight_grams, p.sku, p.gtin, p.brand, p.length_cm, p.width_cm, p.height_cm, p.variant_label,
             v.public_id AS v_public_id, v.label AS v_label, v.price_cents AS v_price, v.stock AS v_stock,
-            v.sku AS v_sku, v.gtin AS v_gtin, v.weight_grams AS v_weight
+            v.sku AS v_sku, v.gtin AS v_gtin, v.weight_grams AS v_weight,
+            vi.image_key AS v_image_key,
+            (SELECT c.name FROM product_categories pc JOIN categories c ON c.id = pc.category_id
+              WHERE pc.product_id = p.id LIMIT 1) AS categoria,
+            (SELECT group_concat(image_key, '|') FROM (SELECT image_key FROM product_images
+              WHERE product_id = p.id ORDER BY position LIMIT 6)) AS extras
        FROM products p
        LEFT JOIN product_variants v ON v.product_id = p.id AND v.active = 1
+       LEFT JOIN product_images vi ON vi.id = v.image_id
       WHERE p.active = 1 AND p.price_cents > 0
       ORDER BY p.id, v.position`,
   ).all<Linha>();
@@ -79,7 +88,10 @@ export const GET: APIRoute = async ({ request }) => {
     const estoque = (variacao ? r.v_stock : r.stock) ?? 0;
     const titulo = variacao && r.v_label ? `${r.name} - ${r.v_label}` : r.name;
     const link = `${origin}/products/${r.slug}${variacao ? `?variant=${r.v_public_id}` : ''}`;
-    const imagem = r.image_key ? new URL(mediaUrl(r.image_key, cfg.images?.baseUrl ?? ''), origin).href : '';
+    const url = (k: string) => new URL(mediaUrl(k, cfg.images?.baseUrl ?? ''), origin).href;
+    const chave = (variacao ? r.v_image_key : null) || r.image_key;
+    const imagem = chave ? url(chave) : '';
+    const extras = (r.extras ?? '').split('|').filter((k) => k && k !== chave).slice(0, 5).map(url);
     const gtin = variacao ? r.v_gtin : r.gtin;
     const peso = (variacao ? r.v_weight : null) ?? r.weight_grams;
     const cor = variacao && /cor/i.test(r.variant_label ?? '') ? r.v_label : null;
@@ -90,6 +102,8 @@ export const GET: APIRoute = async ({ request }) => {
       `<g:description>${esc(textoPuro(r.description) || titulo)}</g:description>`,
       `<g:link>${esc(link)}</g:link>`,
       imagem ? `<g:image_link>${esc(imagem)}</g:image_link>` : '',
+      ...extras.map((u) => `<g:additional_image_link>${esc(u)}</g:additional_image_link>`),
+      r.categoria ? `<g:product_type>${esc(r.categoria)}</g:product_type>` : '',
       `<g:availability>${estoque > 0 ? 'in_stock' : 'out_of_stock'}</g:availability>`,
       `<g:price>${preco.toFixed(2)} ${moeda}</g:price>`,
       `<g:condition>new</g:condition>`,
@@ -110,7 +124,7 @@ export const GET: APIRoute = async ({ request }) => {
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>${esc(loja)}</title><link>${esc(origin)}</link><description>${esc(loja)} — produtos</description>
-${itens.join('\n')}
+${itens.filter((i) => i.includes('<g:image_link>')).join('\n')}
 </channel></rss>`;
 
   return new Response(xml, {

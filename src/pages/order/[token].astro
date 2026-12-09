@@ -85,11 +85,25 @@ const paymentLabel = order?.payment_method ? PAYMENT_LABELS[order.payment_method
 const shopHref = catalogPath(Astro.locals.settings?.homePage);
 ---
 
-<Layout title={order ? 'Order confirmed' : 'Confirming your order'}>
+<Layout title={order ? 'Pedido confirmado' : 'Confirmando seu pedido'}>
   {
     order ? (
       <Fragment>
         <h1 class="mb-2 font-serif text-3xl tracking-tight sm:text-4xl">Obrigado! Seu pedido está confirmado.</h1>
+        <script is:inline define:vars={{ ga: order ? {
+          transaction_id: order.public_id ?? String(order.id),
+          value: order.amount_total_cents / 100,
+          currency: String(order.currency || 'brl').toUpperCase(),
+          items: items.map((it) => ({ item_name: it.name, quantity: it.quantity, price: it.price_cents / 100 })),
+        } : null }}>
+          try {
+            var k = 'ga_compra_' + ga.transaction_id;
+            if (ga && window.gtag && !localStorage.getItem(k)) {
+              gtag('event', 'purchase', ga);
+              localStorage.setItem(k, '1');
+            }
+          } catch (e) {}
+        </script>
         <p class="mb-6 text-sm text-muted">
           Pedido nº{orderRef}
           {order.email && <Fragment> · o comprovante está a caminho de {order.email}</Fragment>}

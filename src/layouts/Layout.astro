@@ -88,6 +88,15 @@ const shell = buildShellModel({
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    {/* Google Analytics: medição própria da loja + medição "Oplin GA4 - Todos". */}
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-0KDE85SXZC"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-0KDE85SXZC');
+      gtag('config', 'G-FKXLS3RTVC');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Fontes da identidade Sungap (sungap.com.br): Poppins nos títulos, Manrope no texto. */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
