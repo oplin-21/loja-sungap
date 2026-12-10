@@ -217,7 +217,7 @@ async function detalhar(
         await db.prepare('UPDATE products SET active = 0 WHERE olist_id = ?').bind(item.olist_id).run();
         continue;
       }
-      await gravarProduto(db, bucket, p, currency);
+      await gravarProduto(db, bucket, p, currency, token);
       await db.prepare("UPDATE olist_fila SET estado = 'ok' WHERE olist_id = ?").bind(item.olist_id).run();
       e.importados += 1;
     } catch (err) {
@@ -231,7 +231,7 @@ async function detalhar(
   }
 }
 
-async function gravarProduto(db: D1Database, bucket: R2Bucket, p: Record<string, unknown>, currency: string) {
+async function gravarProduto(db: D1Database, bucket: R2Bucket, p: Record<string, unknown>, currency: string, token: string) {
   const olistId = String(p.id);
   const nome = String(p.nome ?? '').trim();
   const precoCents = reaisParaCentavos(
@@ -328,6 +328,36 @@ async function gravarProduto(db: D1Database, bucket: R2Bucket, p: Record<string,
         .bind(productId, rotulo || String(v.codigo ?? vid), preco, String(v.codigo ?? '') || null, i, vid,
           fila?.gtin ?? (String(v.gtin ?? '') || null), generatePublicId('variant'))
         .run();
+    }
+  }
+  // Foto cadastrada direto na variação do Olist: o aviso de produto nem sempre chega,
+  // então a cor ainda sem foto é lida no próprio Olist (teto de 6 leituras por rodada).
+  const semFoto = await db
+    .prepare(
+      `SELECT v.olist_id FROM product_variants v
+        WHERE v.product_id = ? AND v.active = 1 AND v.image_id IS NULL AND v.olist_id IS NOT NULL
+          AND NOT EXISTS (SELECT 1 FROM olist_var_imagens vi WHERE vi.olist_id = v.olist_id)
+        ORDER BY v.position LIMIT 6`,
+    )
+    .bind(productId)
+    .all<{ olist_id: string }>();
+  for (const { olist_id } of semFoto.results ?? []) {
+    try {
+      const rv = await chamar(token, 'produto.obter', { id: olist_id });
+      const pv = (rv.produto ?? {}) as Record<string, unknown>;
+      const urls = [
+        ...((pv.anexos as { anexo: string }[] | undefined) ?? []).map((a) => a.anexo),
+        ...((pv.imagens_externas as { imagem_externa?: { url?: string } }[] | undefined) ?? [])
+          .map((i) => i.imagem_externa?.url ?? ''),
+      ].filter((u) => /^https:\/\//.test(u));
+      for (const [pos, url] of urls.slice(0, 3).entries()) {
+        await db
+          .prepare('INSERT INTO olist_var_imagens (olist_id, pos, url) VALUES (?, ?, ?) ON CONFLICT(olist_id, pos) DO UPDATE SET url = excluded.url')
+          .bind(olist_id, pos, url)
+          .run();
+      }
+    } catch {
+      /* fica para a próxima rodada */
     }
   }
   await fotosDasVariacoes(db, bucket, productId);
@@ -488,6 +518,12 @@ export async function rodadaOlist(
     ) {
       e.fase = 'listar';
       e.pagina = 1;
+    }
+    // Sem marca (modelo Nuvemshop) não há relistagem: uma vez por dia os produtos já
+    // na loja são relidos no Olist para trazer foto, nome e medida alterados lá.
+    if (!marca && (!e.listado_em || Date.now() - Date.parse(e.listado_em) > RELISTAR_HORAS * 3600_000)) {
+      await db.prepare("UPDATE olist_fila SET estado = 'enviado' WHERE estado = 'ok' AND tipo IN ('P','N')").run();
+      e.listado_em = new Date().toISOString();
     }
     // Produto enviado pelo Olist passa na frente de tudo.
     const enviado = await db
