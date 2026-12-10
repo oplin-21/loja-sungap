@@ -37,7 +37,7 @@ const Heading = headingLevel;
       <StoreImage
         image={card.image}
         fade
-        class={`aspect-square w-full object-cover${card.inStock ? '' : ' opacity-50'}`}
+        class={`aspect-square w-full object-contain${card.inStock ? '' : ' opacity-50'}`}
       />
       {
         !card.inStock && (

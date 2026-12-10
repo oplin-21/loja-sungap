@@ -53,7 +53,7 @@ const hasGallery = images.length > 1;
             fetchpriority={image.hero.priority ? 'high' : 'auto'}
             decoding="async"
             {...(image.hero.priority ? {} : { 'data-image-fade': '' })}
-            class={`aspect-square w-full shrink-0 snap-center bg-surface object-cover${soldOut ? ' opacity-60' : ''}`}
+            class={`aspect-square w-full shrink-0 snap-center bg-surface object-contain${soldOut ? ' opacity-60' : ''}`}
           />
         ))}
         {soldOut && (
@@ -78,7 +78,7 @@ const hasGallery = images.length > 1;
               loading="lazy"
               decoding="async"
               data-image-fade
-              class="h-16 w-16 bg-surface object-cover"
+              class="h-16 w-16 bg-surface object-contain"
             />
           </a>
         ))}
@@ -89,7 +89,7 @@ const hasGallery = images.length > 1;
       <StoreImage
         image={hero}
         fade
-        class={`aspect-square w-full bg-surface object-cover${soldOut ? ' opacity-60' : ''}`}
+        class={`aspect-square w-full bg-surface object-contain${soldOut ? ' opacity-60' : ''}`}
       />
       {soldOut && (
         <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 text-xs uppercase tracking-widest text-muted ring-1 ring-line">
