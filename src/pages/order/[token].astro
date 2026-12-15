@@ -12,6 +12,7 @@ import { catalogPath } from '../../features/settings/home';
 import { getPaymentProvider, isMethodAvailable } from '../../features/payments';
 import { getStoreSettings, getSetting } from '../../features/settings/db';
 import { recordPaidWebhookOrder } from '../../features/orders/recordWebhook';
+import { produtosJaAvaliados } from '../../features/reviews/db';
 
 // Guest access: new orders are addressed ONLY by their otk_ access token
 // (resolved through the registry); legacy orders keep their pre-cutover
@@ -57,7 +58,9 @@ if (!order && token && isAccessToken(token) && Astro.url.searchParams.get('trans
 
 // This page carries a capability URL: never cache it, never leak it in referrers.
 Astro.response.headers.set('cache-control', 'private, no-store');
-Astro.response.headers.set('referrer-policy', 'no-referrer');
+// same-origin: o link nunca vai para outro site, mas o formulário de comentário
+// (POST para o próprio site) leva a origem que a proteção contra envio forjado exige.
+Astro.response.headers.set('referrer-policy', 'same-origin');
 
 // The webhook creates the order asynchronously, so the customer can land here
 // before it exists. If found, it's confirmed — clear the cart and show it.
@@ -65,6 +68,12 @@ Astro.response.headers.set('referrer-policy', 'no-referrer');
 // and the header badge can't survive the purchase.
 if (order) clearCart(Astro.cookies);
 const items = order ? await listOrderItems(env.DB, order.id) : [];
+// Comentário do comprador: um por produto, só pelo link de acesso do pedido.
+const jaAvaliados = order ? await produtosJaAvaliados(env.DB, order.id) : new Set<number>();
+const aAvaliar = order && token && isAccessToken(token) && order.refunded_cents < order.amount_total_cents
+  ? [...new Map(items.filter((i) => i.product_id && !jaAvaliados.has(i.product_id)).map((i) => [i.product_id, i])).values()]
+  : [];
+const avaliacaoMsg = ({ ok: 'Obrigado! Seu comentário já aparece na página do produto.', incompleta: 'Preencha nome, nota e comentário.', invalida: 'Produto não encontrado neste pedido.' } as Record<string, string>)[Astro.url.searchParams.get('avaliacao') ?? ''] ?? null;
 
 // Customer reference: the ord_ token portion for new orders; legacy orders keep
 // showing their previously communicated calculated number.
@@ -161,6 +170,31 @@ const shopHref = catalogPath(Astro.locals.settings?.homePage);
             </ul>
           </section>
         )}
+        {avaliacaoMsg && <p id="avaliar" class="mt-8 rounded-md border border-line bg-surface px-4 py-3 text-sm">{avaliacaoMsg}</p>}
+        {aAvaliar.length > 0 && (
+          <section id={avaliacaoMsg ? undefined : 'avaliar'} class="mt-8 rounded-lg border border-line bg-surface p-5">
+            <h2 class="font-serif text-2xl">Conte o que achou</h2>
+            <p class="mt-1 text-sm text-muted">Seu comentário ajuda outros clientes e aparece na página do produto como compra verificada.</p>
+            {aAvaliar.map((it) => (
+              <form method="post" action="/api/avaliacao" class="mt-5 grid gap-3 border-t border-line pt-5">
+                <input type="hidden" name="token" value={token} />
+                <input type="hidden" name="produto" value={it.product_id} />
+                <strong class="text-sm">{it.name}</strong>
+                <fieldset class="flex flex-row-reverse justify-end gap-1 text-2xl">
+                  <legend class="sr-only">Nota</legend>
+                  {[5, 4, 3, 2, 1].map((n) => (
+                    <label class="estrela cursor-pointer text-line" title={`${n} estrela${n > 1 ? 's' : ''}`}>
+                      <input type="radio" name="nota" value={n} required class="sr-only" />★
+                    </label>
+                  ))}
+                </fieldset>
+                <input name="nome" required minlength="2" maxlength="60" placeholder="Seu nome" class="h-11 rounded-md border border-line px-3" />
+                <textarea name="texto" required minlength="3" maxlength="1000" rows="3" placeholder="Como foi a compra e o produto?" class="rounded-md border border-line p-3"></textarea>
+                <button class="h-11 w-fit rounded-md bg-brand px-5 text-sm font-medium text-on-brand hover:bg-brand-hover">Enviar comentário</button>
+              </form>
+            ))}
+          </section>
+        )}
         {paymentLabel && (
           <p class="mt-1 text-sm text-muted">Pago com {paymentLabel}</p>
         )}
@@ -190,4 +224,7 @@ const shopHref = catalogPath(Astro.locals.settings?.homePage);
       </Fragment>
     )
   }
+  <style>
+    .estrela:has(input:checked), .estrela:has(input:checked) ~ .estrela, .estrela:hover, .estrela:hover ~ .estrela { color: #f5a400; }
+  </style>
 </Layout>

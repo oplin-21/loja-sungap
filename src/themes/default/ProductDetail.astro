@@ -4,6 +4,7 @@ import ProductCard from './ProductCard.astro';
 import ProductGallery from '../../features/storefront/controls/ProductGallery.astro';
 import ProductPurchaseForm from '../../features/storefront/controls/ProductPurchaseForm.astro';
 
+
 /**
  * STORE-OWNED. Edit freely — this file belongs to your store.
  *
@@ -20,9 +21,24 @@ import ProductPurchaseForm from '../../features/storefront/controls/ProductPurch
 interface Props {
   model: ProductDetailModel;
   purchase: ProductPurchaseModel;
+  /** Comentários dos compradores (vazio = só o convite). */
+  avaliacoes?: {
+    total: number;
+    media: number;
+    porNota: Record<number, number>;
+    lista: { nome: string; nota: number; texto: string; data: string }[];
+  };
+  /** Desconto no Pix em % (0 = desligado: nenhum preço Pix aparece). */
+  pix?: number;
+  /** Preço no Pix já formatado (vem da rota). */
+  pixPreco?: string;
+  whatsapp?: string;
 }
 
-const { model, purchase } = Astro.props;
+const { model, purchase, avaliacoes, pix = 0, pixPreco = '', whatsapp } = Astro.props;
+const estrelas = (n: number) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+const temComentarios = (avaliacoes?.total ?? 0) > 0;
+const waTexto = encodeURIComponent(`Olá! Tenho uma dúvida sobre: ${model.name}`);
 ---
 
 <a href={model.backHref} class="text-xs uppercase tracking-widest text-faint hover:text-brand">
@@ -39,12 +55,19 @@ const { model, purchase } = Astro.props;
 
 
 <div class="mt-6 grid gap-10 md:grid-cols-2 md:gap-16">
-  <ProductGallery
-    images={model.images}
-    hero={model.heroImage}
-    soldOut={model.soldOut}
-    class="reveal"
-  />
+  <div class="relative">
+    <ProductGallery
+      images={model.images}
+      hero={model.heroImage}
+      soldOut={model.soldOut}
+      class="reveal"
+    />
+    {pix > 0 && !model.soldOut && (
+      <div class="pointer-events-none absolute right-3 top-3 z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full bg-[#EE3239] font-extrabold leading-none text-white shadow-lg">
+        <span class="text-lg">{pix}%</span><span class="text-[10px]">OFF PIX</span>
+      </div>
+    )}
+  </div>
 
   <div class="reveal flex flex-col" style="animation-delay:90ms">
     {
@@ -59,34 +82,68 @@ const { model, purchase } = Astro.props;
       )
     }
 
-    <h1 class="font-serif text-4xl tracking-tight">{model.name}</h1>
+    <div class="flex items-center justify-between gap-3">
+      <span class="text-xs font-bold uppercase tracking-widest">Sungap</span>
+      {temComentarios && (
+        <a href="#abas" class="text-sm text-muted hover:text-brand">
+          <span class="tracking-wider text-[#f5a400]">{estrelas(avaliacoes!.media)}</span>
+          <strong class="ml-1 text-ink">{avaliacoes!.media.toLocaleString('pt-BR')}</strong> ({avaliacoes!.total})
+        </a>
+      )}
+    </div>
+    <h1 class="mt-2 text-2xl font-bold leading-snug tracking-tight md:text-3xl">{model.name}</h1>
     {model.digitalDelivery && <p class="mt-2 text-xs uppercase tracking-widest text-brand">Download digital</p>}
-    <p
-      class="mt-4 text-2xl tabular-nums text-muted"
-      data-price-display
-      data-base={model.priceCents}
-      data-currency={model.currency}
-    >
-      {model.priceVaries && <span class="text-base text-faint">a partir de </span>}
-      {model.formattedPrice}
-    </p>
+
+    <div class="mt-4">
+      {pix > 0 ? (
+        <Fragment>
+          <p class="flex flex-wrap items-baseline gap-x-2">
+            {model.priceVaries && <span class="text-sm text-faint">a partir de</span>}
+            <span class="text-3xl font-extrabold tabular-nums" data-pix-display data-pix={pix}>{pixPreco}</span>
+            <span class="text-sm font-semibold text-[#0a8a4f]">no Pix ({pix}% off)</span>
+          </p>
+          <p class="mt-1 text-sm text-muted">
+            ou <span class="tabular-nums" data-price-display data-base={model.priceCents} data-currency={model.currency}>{model.formattedPrice}</span> no cartão em até 12x
+          </p>
+        </Fragment>
+      ) : (
+        <p class="text-3xl font-extrabold tabular-nums" data-price-display data-base={model.priceCents} data-currency={model.currency}>
+          {model.priceVaries && <span class="text-base font-normal text-faint">a partir de </span>}
+          {model.formattedPrice}
+        </p>
+      )}
+      <div class="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-muted">
+        <span class="rounded bg-[#00b37e] px-1.5 py-0.5 text-white">PIX</span>
+        <span class="rounded border border-line px-1.5 py-0.5">VISA</span>
+        <span class="rounded border border-line px-1.5 py-0.5">MASTER</span>
+        <span class="rounded border border-line px-1.5 py-0.5">ELO</span>
+        <span class="ml-1 font-normal">pagamento seguro</span>
+      </div>
+    </div>
     {
-      /* data-low-stock is the contract, not the wording. Reword or restyle it
-         freely; keep the marker so scarcity stays distinguishable from normal
-         availability without pinning copy. */
+      /* data-low-stock is the contract, not the wording. */
       model.lowStock && (
-        <p data-low-stock class="mt-2 text-sm text-amber-700">
-          Últimas unidades
+        <p data-low-stock class="mt-4 flex items-center gap-2 rounded-lg bg-[#fff0f1] px-3 py-2.5 text-sm">
+          <span aria-hidden="true">⏳</span> Corra! <strong>Últimas unidades</strong> em estoque.
         </p>
       )
     }
-    {
-      model.descriptionHtml && (
-        <div class="markdown-content mt-6 max-w-prose text-muted" set:html={model.descriptionHtml} />
-      )
-    }
 
-    <ProductPurchaseForm model={purchase} />
+    <div id="comprar"><ProductPurchaseForm model={purchase} /></div>
+
+    {whatsapp && (
+      <a href={`https://wa.me/${whatsapp}?text=${waTexto}`} target="_blank" rel="noopener"
+        class="mt-3 inline-flex w-fit items-center gap-2 rounded-md border-2 border-[#25D366] px-5 py-2.5 text-sm font-semibold text-[#128c4a] hover:bg-[#25D366]/10">
+        Tirar dúvida no WhatsApp
+      </a>
+    )}
+
+    <ul class="mt-6 grid max-w-md grid-cols-2 gap-2 text-xs font-semibold">
+      <li class="flex items-center gap-2 rounded-lg bg-[#f2f4fa] p-2.5"><span class="text-base" aria-hidden="true">🚚</span>Entrega em todo o Brasil</li>
+      <li class="flex items-center gap-2 rounded-lg bg-[#f2f4fa] p-2.5"><span class="text-base" aria-hidden="true">🏭</span>Direto da fábrica</li>
+      <li class="flex items-center gap-2 rounded-lg bg-[#f2f4fa] p-2.5"><span class="text-base" aria-hidden="true">🔒</span>Compra segura</li>
+      <li class="flex items-center gap-2 rounded-lg bg-[#f2f4fa] p-2.5"><span class="text-base" aria-hidden="true">↩️</span>7 dias para desistir</li>
+    </ul>
 
     {/* Share — hidden until JS confirms the browser can share or copy. Uses the
         Web Share API (mobile/native sheet) with a clipboard-copy fallback. */}
@@ -117,6 +174,57 @@ const { model, purchase } = Astro.props;
     </button>
   </div>
 </div>
+
+
+<section id="abas" class="abas mt-14 border-t border-line pt-2">
+  <input type="radio" name="aba" id="aba-desc" checked={!!model.descriptionHtml} />
+  <input type="radio" name="aba" id="aba-com" checked={!model.descriptionHtml} />
+  <div class="flex border-b border-line">
+    {model.descriptionHtml && <label for="aba-desc" class="aba-rot">Descrição</label>}
+    <label for="aba-com" class="aba-rot">Comentários{temComentarios ? ` (${avaliacoes!.total})` : ''}</label>
+  </div>
+  {model.descriptionHtml && (
+    <div class="aba-p aba-p-desc markdown-content max-w-prose py-6 text-muted" set:html={model.descriptionHtml} />
+  )}
+  <div class="aba-p aba-p-com max-w-2xl py-6">
+    {temComentarios ? (
+      <Fragment>
+        <div class="flex items-center gap-5 pb-4">
+          <div class="text-4xl font-extrabold">{avaliacoes!.media.toLocaleString('pt-BR')}</div>
+          <div class="flex flex-1 flex-col gap-1 text-xs text-muted">
+            {[5, 4, 3, 2, 1].map((n) => (
+              <div class="flex items-center gap-2">{n}★<span class="h-1.5 flex-1 rounded bg-line"><span class="block h-1.5 rounded bg-[#f5a400]" style={`width:${Math.round((100 * avaliacoes!.porNota[n]!) / avaliacoes!.total)}%`}></span></span></div>
+            ))}
+          </div>
+        </div>
+        {avaliacoes!.lista.map((a) => (
+          <article class="border-t border-line py-3 text-sm">
+            <div><span class="tracking-wider text-[#f5a400]">{estrelas(a.nota)}</span> <strong>{a.nome}</strong> · <span class="text-xs text-[#0a8a4f]">✔ Compra verificada</span> <span class="text-xs text-faint">· {a.data}</span></div>
+            <p class="mt-1 text-muted">{a.texto}</p>
+          </article>
+        ))}
+      </Fragment>
+    ) : (
+      <p class="text-sm text-muted">Ainda não há comentários. Quem compra recebe o link do pedido e pode contar o que achou por lá.</p>
+    )}
+  </div>
+</section>
+
+{pix > 0 && !model.soldOut && (
+  <div class="barra-comprar fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper px-4 py-2.5 shadow-[0_-4px_14px_rgba(0,0,0,.06)] md:hidden">
+    <div class="flex-1 leading-tight"><div class="text-lg font-extrabold tabular-nums" data-pix-display data-pix={pix}>{pixPreco}</div><div class="text-xs font-semibold text-[#0a8a4f]">no Pix</div></div>
+    <a href="#comprar" class="rounded-md bg-brand px-6 py-3 text-sm font-bold uppercase text-on-brand">Comprar</a>
+  </div>
+)}
+
+<style>
+  .abas > input { position: absolute; opacity: 0; pointer-events: none; }
+  .aba-rot { cursor: pointer; padding: 0.9rem 1.25rem; font-size: 0.9rem; font-weight: 600; color: var(--color-faint); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .aba-p { display: none; }
+  #aba-desc:checked ~ div label[for="aba-desc"], #aba-com:checked ~ div label[for="aba-com"] { color: var(--color-brand); border-color: var(--color-brand); }
+  #aba-desc:checked ~ .aba-p-desc, #aba-com:checked ~ .aba-p-com { display: block; }
+  @media (max-width: 767px) { :global(body:has(.barra-comprar)) { padding-bottom: 72px; } }
+</style>
 
 {
   model.related.length > 0 && (

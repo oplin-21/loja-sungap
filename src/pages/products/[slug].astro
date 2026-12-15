@@ -6,6 +6,8 @@ import { loadProductDetail } from '../../features/storefront/productDetail';
 import { getConfig } from '../../config';
 import { publicOrigin } from '../../features/http/origin';
 import { addCacheTags, productCacheTags } from '../../features/cache/tags';
+import { resumoAvaliacoes, descontoPix } from '../../features/reviews/db';
+import { formatMoney } from '../../money';
 
 const loaded = await loadProductDetail(env.DB, {
   slug: Astro.params.slug,
@@ -25,6 +27,13 @@ if (loaded.status === 'not_found') {
 }
 
 const { model, purchase, seo } = loaded;
+// Comentários e desconto no Pix: leituras pequenas, no mesmo pedido da página.
+const prodRow = await env.DB.prepare('SELECT id FROM products WHERE public_id = ?').bind(purchase.productId).first<{ id: number }>();
+const [avaliacoes, pix] = await Promise.all([
+  prodRow ? resumoAvaliacoes(env.DB, prodRow.id) : Promise.resolve(undefined),
+  descontoPix(env.DB),
+]);
+const pixPreco = pix > 0 ? formatMoney(Math.round((model.priceCents * (100 - pix)) / 100), model.currency) : '';
 addCacheTags(Astro.response.headers, productCacheTags(loaded.cacheTagIds));
 if (loaded.backfillRelated) {
   // After the response is sent, so the shopper never waits on it.
@@ -33,7 +42,7 @@ if (loaded.backfillRelated) {
 ---
 
 <Layout title={seo.title} description={seo.description ?? undefined} image={seo.imagePath}>
-  <ProductDetail model={model} purchase={purchase} />
+  <ProductDetail model={model} purchase={purchase} avaliacoes={avaliacoes} pix={pix} pixPreco={pixPreco} whatsapp="551140620224" />
 
   <script is:inline type="application/ld+json" set:html={seo.jsonLd} />
 
@@ -71,6 +80,11 @@ if (loaded.backfillRelated) {
           cents += Number(e.getAttribute('data-price')) || 0;
         }
         out.textContent = fmt.format(cents / divisor);
+        // Preço no Pix acompanha a opção escolhida (mesmo arredondamento do servidor).
+        for (const p of document.querySelectorAll('[data-pix-display]')) {
+          const pct = Number(p.getAttribute('data-pix')) || 0;
+          p.textContent = fmt.format(Math.round((cents * (100 - pct)) / 100) / divisor);
+        }
         if (scroll && v) showImage(v.getAttribute('data-image-id') || '');
       };
       // Sync price + carousel to the default-selected variant on load, and on every

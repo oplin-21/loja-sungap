@@ -165,7 +165,7 @@ export function createInfinitePayProvider(db: D1Database, handle: string): Payme
       });
       const text = await res.text();
       if (!res.ok) throw new Error(`InfinitePay: consulta falhou ${res.status}`);
-      let check: { success?: boolean; paid?: boolean; amount?: number; paid_amount?: number };
+      let check: { success?: boolean; paid?: boolean; amount?: number; paid_amount?: number; capture_method?: string };
       try {
         check = JSON.parse(text);
       } catch {
@@ -173,7 +173,15 @@ export function createInfinitePayProvider(db: D1Database, handle: string): Payme
       }
       if (!check.paid) return { type: 'infinitepay.not_paid' };
       const paidCents = Number(check.paid_amount ?? check.amount ?? 0);
-      if (!(paidCents >= pending.amount_total_cents)) {
+      // Pix tem desconto configurado na InfinitePay (settings.desconto_pix): o
+      // valor pago no Pix é o total menos esse percentual. Cartão paga o total.
+      let minimo = pending.amount_total_cents;
+      if (check.capture_method === 'pix') {
+        const r = await db.prepare("SELECT value FROM settings WHERE key = 'desconto_pix'").first<{ value: string }>();
+        const pct = Number(r?.value ?? 0);
+        if (pct > 0 && pct < 50) minimo = Math.floor((pending.amount_total_cents * (100 - pct)) / 100) - 10; // folga de centavos do arredondamento
+      }
+      if (!(paidCents >= minimo)) {
         throw new Error('InfinitePay: valor pago menor que o total do pedido');
       }
       return {
