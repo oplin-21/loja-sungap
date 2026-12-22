@@ -18,9 +18,13 @@ interface Props {
   /** Override the canonical URL. Used where two routes render the same content
    *  — the catalog is at both / and /products — so only one is indexable. */
   canonical?: string;
+  /** Título completo, sem o sufixo da loja (página inicial e categorias). */
+  fullTitle?: string;
+  /** Páginas de uso interno (busca, carrinho): fora do Google. */
+  noindex?: boolean;
 }
 
-const { title, description, image, canonical: canonicalOverride } = Astro.props;
+const { title, description, image, canonical: canonicalOverride, fullTitle, noindex = false } = Astro.props;
 const config = getConfig();
 const { features } = config;
 // Runtime override (set by the setup wizard) wins over the build-time default.
@@ -56,13 +60,13 @@ const accountsOn =
 // escapes both values on render, so admin-entered text can't inject markup.
 const announcement = Astro.locals.settings?.announcement ?? '';
 const announcementHref = Astro.locals.settings?.announcementHref ?? '';
-const pageTitle = title ? `${title} — ${storeName}` : storeName;
+const pageTitle = fullTitle ?? (title ? `${title} — ${storeName}` : storeName);
 const query =
   Astro.url.pathname === '/search'
     ? normalizeSearchQuery(Astro.url.searchParams.get('q') ?? '')
     : '';
 
-const desc = (description ?? `Shop ${storeName}.`).slice(0, 160);
+const desc = (description ?? `${title ? `${title}: compre` : 'Compre'} na Loja ${storeName} com Pix ou cartão e entrega em todo o Brasil.`).slice(0, 160);
 const origin = publicOrigin(Astro.url.origin, env.CANONICAL_ORIGIN);
 const canonical = canonicalOverride ?? new URL(Astro.url.pathname, origin).href;
 const ogImage = image ? new URL(image, origin).href : undefined;
@@ -113,6 +117,7 @@ const shell = buildShellModel({
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={storeName} />

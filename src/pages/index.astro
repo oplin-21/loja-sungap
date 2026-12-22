@@ -2,6 +2,7 @@
 import { env } from 'cloudflare:workers';
 import Layout from '../layouts/Layout.astro';
 import ProductList from '../features/products/ProductList.astro';
+import { publicOrigin } from '../features/http/origin';
 import { resolveHomePath } from '../features/settings/home';
 
 // A store can point `/` at a page or a single product instead of the catalog.
@@ -12,8 +13,37 @@ import { resolveHomePath } from '../features/settings/home';
 // through to the catalog: a 404 homepage would be edge-cached for everyone.
 const homePath = await resolveHomePath(env.DB, Astro.locals.settings?.homePage);
 if (homePath) return Astro.rewrite(homePath);
+
+const origem = publicOrigin(Astro.url.origin, env.CANONICAL_ORIGIN);
+const dadosLoja = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'OnlineStore',
+      '@id': `${origem}/#loja`,
+      name: 'Loja Sungap',
+      url: `${origem}/`,
+      logo: `${origem}/apple-touch-icon.png`,
+      telephone: '+55 11 4062-0224',
+      legalName: 'W66 Comunicação Digital',
+      taxID: '29.640.033/0001-88',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Rua Islândia, 280',
+        addressLocality: 'Taboão da Serra',
+        addressRegion: 'SP',
+        addressCountry: 'BR',
+      },
+    },
+    { '@type': 'WebSite', name: 'Loja Sungap', url: `${origem}/` },
+  ],
+});
 ---
 
-<Layout>
+<Layout
+  fullTitle="Loja Sungap: Ombrelone, Guarda-Sol e Cadeira de Praia"
+  description="Compre ombrelone, guarda-sol, base e cadeira de praia direto da fábrica. Pix ou cartão e entrega em todo o Brasil."
+>
+  <script is:inline type="application/ld+json" set:html={dadosLoja} />
   <ProductList />
 </Layout>

@@ -22,6 +22,8 @@ import Pagination from '../../components/Pagination.astro';
 import CatalogSort from '../../features/storefront/controls/CatalogSort.astro';
 import { buildSortModel } from '../../features/storefront/catalog';
 import { catalogPath } from '../../features/settings/home';
+import { textoCategoria } from '../../features/categories/textos';
+import { publicOrigin } from '../../features/http/origin';
 import { addCacheTags, productCacheTags } from '../../features/cache/tags';
 
 const { slug } = Astro.params;
@@ -35,7 +37,8 @@ const { sort, dir } = parseStoreSortQuery(
   Astro.url.searchParams.get('sort'),
   Astro.url.searchParams.get('dir'),
 );
-const order = orderByClause(sort, dir);
+// Esgotados sempre no fim, igual à página inicial.
+const order = `CASE WHEN stock > 0 THEN 0 ELSE 1 END, ${orderByClause(sort, dir)}`;
 
 const PAGE_SIZE = 24;
 const [trail, categories, total] = await Promise.all([
@@ -72,11 +75,22 @@ const hrefFor = (p: number) =>
   });
 // The catalog is at / until the home page is pointed elsewhere.
 const shopHref = catalogPath(Astro.locals.settings?.homePage);
+const texto = textoCategoria(category.slug);
+const origem = publicOrigin(Astro.url.origin, env.CANONICAL_ORIGIN);
+const migalhas = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Loja', item: `${origem}/` },
+    ...trail.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: c.name, item: `${origem}/categories/${c.slug}` })),
+  ],
+}).replace(/</g, '\\u003c');
 ---
 
-<Layout title={category.name}>
+<Layout title={category.name} fullTitle={texto?.titulo} description={texto?.descricao}>
+  <script is:inline type="application/ld+json" set:html={migalhas} />
   <nav class="mb-4 flex flex-wrap gap-x-2 text-xs uppercase tracking-widest text-faint">
-    <a href={shopHref} class="hover:text-brand">Shop</a>
+    <a href={shopHref} class="hover:text-brand">Loja</a>
     {
       trail.map((c) => (
         <span class="flex gap-x-2">
@@ -89,7 +103,8 @@ const shopHref = catalogPath(Astro.locals.settings?.homePage);
     }
   </nav>
 
-  <h1 class="mb-8 font-serif text-4xl tracking-tight sm:text-5xl">{category.name}</h1>
+  <h1 class="mb-8 font-serif text-4xl tracking-tight sm:text-5xl">{texto?.h1 ?? category.name}</h1>
+  {texto && <p class="-mt-4 mb-8 max-w-2xl text-muted">{texto.intro}</p>}
 
   {
     subcats.length > 0 && (
@@ -108,7 +123,7 @@ const shopHref = catalogPath(Astro.locals.settings?.homePage);
 
   <CatalogSort model={buildSortModel(base, sort, dir)} />
 
-  {products.length === 0 && <p class="text-muted">No products in this category yet.</p>}
+  {products.length === 0 && <p class="text-muted">Nenhum produto nesta categoria ainda.</p>}
 
   <ul class="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3">
     {
@@ -119,4 +134,20 @@ const shopHref = catalogPath(Astro.locals.settings?.homePage);
   </ul>
 
   <Pagination page={page} totalPages={totalPages} hrefFor={hrefFor} />
+
+  {
+    texto && page === 1 && (
+      <section class="mt-16 max-w-3xl border-t border-line pt-10">
+        {texto.blocos.map((b) => (
+          <div class="mb-8">
+            <h2 class="mb-2 font-serif text-2xl tracking-tight">{b.titulo}</h2>
+            <p class="text-muted">{b.texto}</p>
+          </div>
+        ))}
+        <p class="text-sm">
+          Quer com a sua marca? <a class="text-brand underline" href="https://www.sungap.com.br/#orcamento">Peça um orçamento de personalizados</a>.
+        </p>
+      </section>
+    )
+  }
 </Layout>

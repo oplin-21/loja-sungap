@@ -63,11 +63,11 @@ const cards = products.map((product, i) =>
 const fillerCards = fillers.map((product) => buildProductCard(product, cardOptions));
 ---
 
-<Layout title={q ? `Search: ${q}` : 'Search'}>
+<Layout title={q ? `Busca: ${q}` : 'Buscar'} noindex>
   <div class="mb-8">
     <p class="text-xs uppercase tracking-[0.25em] text-muted">Buscar</p>
     <h1 class="mt-2 font-serif text-4xl tracking-tight sm:text-5xl">
-      {q ? q : 'Find something'}
+      {q ? q : 'O que você procura?'}
     </h1>
   </div>
 
@@ -92,7 +92,7 @@ const fillerCards = fillers.map((product) => buildProductCard(product, cardOptio
         </p>
       ) : products.length > 0 ? (
         <p class="mb-8 text-xs uppercase tracking-widest text-muted">
-          {total} result{total === 1 ? '' : 's'} para “{q}”
+          {total} resultado{total === 1 ? '' : 's'} para “{q}”
         </p>
       ) : null)
   }
