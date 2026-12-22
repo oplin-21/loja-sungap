@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guarda-Sol Personalizado com a Sua Logo | Sungap</title><meta name="description" content="Guarda-sol personalizado com a logo e as cores da sua marca, em 1,60 m e 2,00 m. Monte o seu na tela e peça orçamento. Entrega em todo o Brasil."><link rel="canonical" href="https://www.sungap.com.br/guarda-sol-personalizado/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Sungap"><meta property="og:title" content="Guarda-Sol Personalizado com a Sua Logo | Sungap"><meta property="og:description" content="Guarda-sol personalizado com a logo e as cores da sua marca, em 1,60 m e 2,00 m. Monte o seu na tela e peça orçamento. Entrega em todo o Brasil."><meta property="og:url" content="https://www.sungap.com.br/guarda-sol-personalizado/"><meta property="og:image" content="https://www.sungap.com.br/fotos/sg-07.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>@font-face{font-family:"Fredoka R";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:94.3%}@font-face{font-family:"Nunito R";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:98.8%}html{scroll-behavior:smooth}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff}
+a{color:#1A1AC8;text-decoration:none}a:hover{color:#12129a}
+h1,h2,h3{font-family:Fredoka,"Fredoka R",sans-serif;font-weight:600;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+button,input,textarea{font:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4EC3E0;outline-offset:3px}
+summary{cursor:pointer;list-style-position:outside}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sungap", "item": "https://www.sungap.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Guarda-sol personalizado", "item": "https://www.sungap.com.br/guarda-sol-personalizado/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Posso colocar mais de uma logo?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Dá para alternar a sua logo com a de um parceiro, um produto ou um slogan, gomo a gomo."}}, {"@type": "Question", "name": "A cor sai igual à da minha marca?", "acceptedAnswer": {"@type": "Answer", "text": "Partimos do seu manual de marca e buscamos a cor mais próxima na lona e na tinta. Você confere na prévia."}}, {"@type": "Question", "name": "Como fixar na areia?", "acceptedAnswer": {"@type": "Answer", "text": "Gire a haste até enterrar bem e compacte a areia em volta. Em piso firme, use uma base."}}, {"@type": "Question", "name": "Aguenta vento?", "acceptedAnswer": {"@type": "Answer", "text": "Aguenta a brisa do dia a dia, com as 8 varetas de aço. Em ventania, feche e recolha."}}, {"@type": "Question", "name": "E se eu quiser sem personalização?", "acceptedAnswer": {"@type": "Answer", "text": "Os lisos estão na loja, com compra direta. Ver guarda-sóis na loja"}}]}]}</script>
+</head><body>
+<div style="font-family: Nunito, 'Nunito R', sans-serif; color: #1C2340; font-size: 17px; line-height: 1.55; background: #fff">
+
+<header style="border-bottom: 1px solid #ECE6DA; background: #fff">
+<div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
+<a href="https://www.sungap.com.br/" style="display: block"><img src="/img/logo-sungap-v2.webp" width="760" height="264" alt="Sungap" style="display: block; height: 42px; width: auto"></a>
+<nav aria-label="Nesta página" style="display: flex; flex-wrap: wrap; gap: 0 clamp(13px, 2vw, 24px); font-weight: 700; font-size: 15px">
+<a href="#monte" style="color: #1C2340; padding: 10px 0">Monte o seu</a>
+<a href="#tamanhos" style="color: #1C2340; padding: 10px 0">Tamanhos</a>
+<a href="#trabalhos" style="color: #1C2340; padding: 10px 0">Trabalhos</a>
+<a href="#duvidas" style="color: #1C2340; padding: 10px 0">Dúvidas</a>
+</nav>
+<a href="#orcamento" style="font-family: Fredoka, 'Fredoka R', sans-serif; font-weight: 600; background: #D42A2E; color: #fff; border-radius: 99px; padding: 11px 22px">Pedir orçamento</a>
+</div>
+</header>
+<main>
+
+<section style="background: #E6F7FC">
+<div style="max-width: 1180px; margin: 0 auto; padding: 26px 24px 64px">
+<p style="margin: 0 0 26px; font-size: 15px; color: #47506B"><a href="https://www.sungap.com.br/">Sungap</a> / Guarda-sol personalizado</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px 56px">
+<div style="flex: 1 1 400px; min-width: 0">
+<h1 style="font-size: clamp(38px, 5.2vw, 62px)">Guarda-sol personalizado <span style="color: #1A1AC8">com a sua logo</span></h1>
+<p style="margin: 20px 0 28px; font-size: 19px; color: #47506B; max-width: 30em">Para praia, quiosque, piscina e ação de marca. Você escolhe as cores dos gomos e onde a logo aparece. Nós fabricamos e enviamos para todo o Brasil.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#orcamento" style="font-family: Fredoka, 'Fredoka R', sans-serif; font-weight: 600; font-size: 18px; background: #D42A2E; color: #fff; border-radius: 99px; padding: 15px 28px">Pedir orçamento</a>
+<a href="#monte" style="font-family: Fredoka, 'Fredoka R', sans-serif; font-weight: 600; font-size: 18px; background: #fff; color: #1C2340; border: 1.5px solid #C9D6E2; border-radius: 99px; padding: 14px 26px">Testar as cores</a>
+</div>
+</div>
+<div style="flex: 1.15 1 440px; min-width: 0">
+<img src="/fotos/sg-07.jpg" width="1200" height="784" fetchpriority="high" alt="Guarda-sol personalizado vermelho e branco com logo, na areia da praia" style="display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px">
+</div>
+</div>
+</div>
+</section>
+
+<section id="monte" style="padding: 84px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
+<svg viewBox="0 0 400 400" role="img" aria-label="Guarda-sol visto de cima com as cores escolhidas" style="width: 100%; max-width: 470px; height: auto; display: block">
+<g id="gomos"></g>
+<g id="logos" text-anchor="middle" dominant-baseline="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="17"></g>
+<circle cx="200" cy="200" r="9" fill="#fff" stroke="#1C2340" stroke-opacity="0.35" stroke-width="2"></circle>
+</svg>
+</div>
+<div style="flex: 1.1 1 420px; min-width: 0">
+<h2 style="font-size: clamp(30px, 3.6vw, 44px)">Monte o seu guarda-sol</h2>
+<p style="margin: 14px 0 26px; color: #47506B">São 8 gomos. Alterne duas cores ou use uma só.</p>
+<div role="group" aria-label="Cor que você está escolhendo" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px" id="lados">
+
+</div>
+<div role="group" aria-label="Cores disponíveis" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; max-width: 520px" id="cores">
+
+</div>
+<p style="margin: 26px 0 10px; font-weight: 800">Logo em quantos gomos?</p>
+<div role="group" aria-label="Quantidade de gomos com logo" style="display: flex; flex-wrap: wrap; gap: 10px" id="qtds">
+
+</div>
+<p aria-live="polite" style="margin: 26px 0 18px; font-size: 18px"><b data-resumo>Amarelo e Branco, logo em 4 gomos</b></p>
+<a href="#orcamento" style="display: inline-block; font-family: Fredoka, 'Fredoka R', sans-serif; font-weight: 600; font-size: 18px; background: #1A1AC8; color: #fff; border-radius: 99px; padding: 15px 28px">Orçar com estas cores</a>
+<p style="margin: 16px 0 0; font-size: 15px; color: #5E6784">As cores na tela são aproximadas. Você aprova a prévia da arte antes de produzirmos.</p>
+</div>
+</div>
+</section>
+
+<section id="tamanhos" style="background: #FFF8EC; padding: 84px 24px">
+<div style="max-width: 1180px; margin: 0 auto">
+<h2 style="font-size: clamp(30px, 3.6vw, 44px)">Dois tamanhos, a mesma estrutura</h2>
+<p style="margin: 14px 0 30px; color: #47506B; max-width: 38em">O de 1,60 m é mais prático de levar. O de 2,00 m faz mais sombra para cadeiras e mesas.</p>
+<div style="overflow-x: auto; background: #fff; border-radius: 22px; border: 1px solid #ECE6DA">
+<table style="width: 100%; border-collapse: collapse; text-align: left">
+<thead><tr style="font-family: Fredoka, 'Fredoka R', sans-serif; font-size: 20px">
+<th scope="col" style="padding: 20px clamp(10px, 2vw, 24px); font-weight: 600; font-size: 16px; color: #5E6784">Guarda-sol Ultrafort</th>
+<th scope="col" style="padding: 20px clamp(10px, 2vw, 24px); font-weight: 600">1,60 m</th>
+<th scope="col" style="padding: 20px clamp(10px, 2vw, 24px); font-weight: 600">2,00 m</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #ECE6DA"><th scope="row" style="padding: 15px clamp(10px, 2vw, 24px); font-weight: 700">Peso</th><td style="padding: 15px clamp(10px, 2vw, 24px)">2,5 kg</td><td style="padding: 15px clamp(10px, 2vw, 24px)">2,7 kg</td></tr>
+<tr style="border-top: 1px solid #ECE6DA"><th scope="row" style="padding: 15px clamp(10px, 2vw, 24px); font-weight: 700">Embalado</th><td style="padding: 15px clamp(10px, 2vw, 24px)">1,07 m de comprimento</td><td style="padding: 15px clamp(10px, 2vw, 24px)">1,23 m de comprimento</td></tr>
+<tr style="border-top: 1px solid #ECE6DA"><th scope="row" style="padding: 15px clamp(10px, 2vw, 24px); font-weight: 700">Cobertura</th><td colspan="2" style="padding: 15px clamp(10px, 2vw, 24px)">Lona de PVC fosca, 8 gomos, 23 cores</td></tr>
+<tr style="border-top: 1px solid #ECE6DA"><th scope="row" style="padding: 15px clamp(10px, 2vw, 24px); font-weight: 700">Varetas</th><td colspan="2" style="padding: 15px clamp(10px, 2vw, 24px)">8 varetas de aço galvanizado de 3,8 mm</td></tr>
+<tr style="border-top: 1px solid #ECE6DA"><th scope="row" style="padding: 15px clamp(10px, 2vw, 24px); font-weight: 700">Haste</th><td colspan="2" style="padding: 15px clamp(10px, 2vw, 24px)">Alumínio estriado de 28,5 mm</td></tr>
+</tbody></table>
+</div>
+</div>
+</section>
+
+<section style="padding: 84px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px">
+<img src="/fotos/sg-12.jpg" width="675" height="1200" loading="lazy" alt="Logo impressa em guarda-sol vermelho e branco, vista de perto" style="flex: 0.8 1 300px; min-width: 0; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 78%; border-radius: 28px">
+<div style="flex: 1.3 1 440px; min-width: 0">
+<h2 style="font-size: clamp(30px, 3.6vw, 44px)">Qual impressão combina com a sua logo</h2>
+<div style="display: flex; flex-direction: column; gap: 26px; margin-top: 30px">
+<div><h3 style="font-size: 24px; color: #1A1AC8">Serigrafia, de 1 a 5 cores</h3><p style="margin: 8px 0 0; color: #47506B">Para logo com cores chapadas, sem foto nem degradê. Cada cor é aplicada separada na lona.</p></div>
+<div style="border-top: 1px solid #ECE6DA; padding-top: 26px"><h3 style="font-size: 24px; color: #1A1AC8">Impressão digital UV</h3><p style="margin: 8px 0 0; color: #47506B">Para foto, degradê, muitas cores ou estampa que cobre o guarda-sol todo.</p></div>
+<div style="border-top: 1px solid #ECE6DA; padding-top: 26px"><h3 style="font-size: 24px; color: #1A1AC8">Como mandar a arte</h3><p style="margin: 8px 0 0; color: #47506B">O ideal é PDF, AI, EPS ou SVG. Só tem uma imagem? Envie assim mesmo, e dizemos se ela serve.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="trabalhos" style="background: #1A1AC8; color: #fff; padding: 84px 24px">
+<div style="max-width: 1180px; margin: 0 auto">
+<h2 style="font-size: clamp(30px, 3.6vw, 44px)">Guarda-sóis que já fizemos</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px 18px; margin-top: 34px">
+<figure style="margin: 0"><img src="/fotos/sg-13.jpg" width="768" height="1024" loading="lazy" alt="Guarda-sol amarelo e branco com duas cadeiras amarelas personalizadas na praia" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px"><figcaption style="padding-top: 10px; font-weight: 700">Kit com cadeiras, para construtora</figcaption></figure>
+<figure style="margin: 0"><img src="/fotos/gs-coco.jpg" width="1080" height="950" loading="lazy" alt="Guarda-sol verde e branco com logo de água de coco" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px"><figcaption style="padding-top: 10px; font-weight: 700">Ponto de venda de água de coco</figcaption></figure>
+<figure style="margin: 0"><img src="/fotos/sg-29.jpg" width="1080" height="1080" loading="lazy" alt="Fileira de guarda-sóis brancos personalizados na areia" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px"><figcaption style="padding-top: 10px; font-weight: 700">Ação de marca na praia</figcaption></figure>
+<figure style="margin: 0"><img src="/fotos/sg-26.jpg" width="1200" height="900" loading="lazy" alt="Guarda-sol branco com logos sobre mesa ao lado da piscina" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% 50%; border-radius: 20px"><figcaption style="padding-top: 10px; font-weight: 700">Mesa na beira da piscina</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section style="padding: 84px 24px">
+<div style="max-width: 1180px; margin: 0 auto">
+<h2 style="font-size: clamp(30px, 3.6vw, 44px)">Do pedido à entrega</h2>
+<ol style="list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 32px">
+<li style="border-top: 3px solid #4EC3E0; padding-top: 16px"><h3 style="font-size: 21px">1. Conte o que precisa</h3><p style="margin: 8px 0 0; color: #47506B">Tamanho, quantidade, cores e cidade.</p></li>
+<li style="border-top: 3px solid #4EC3E0; padding-top: 16px"><h3 style="font-size: 21px">2. Envie a sua logo</h3><p style="margin: 8px 0 0; color: #47506B">Indicamos a impressão certa para ela.</p></li>
+<li style="border-top: 3px solid #4EC3E0; padding-top: 16px"><h3 style="font-size: 21px">3. Aprove a prévia</h3><p style="margin: 8px 0 0; color: #47506B">Nada é produzido antes do seu ok.</p></li>
+<li style="border-top: 3px solid #4EC3E0; padding-top: 16px"><h3 style="font-size: 21px">4. Receba</h3><p style="margin: 8px 0 0; color: #47506B">Entregamos em todo o Brasil.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="duvidas" style="background: #FFF8EC; padding: 84px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px 72px">
+<h2 style="flex: 0.6 1 260px; font-size: clamp(30px, 3.6vw, 44px)">Dúvidas sobre guarda-sol personalizado</h2>
+<div style="flex: 1.4 1 460px; min-width: 0">
+<details open style="border-top: 1px solid #E3D9C4; padding: 18px 0"><summary style="font-weight: 800; font-size: 18px">Posso colocar mais de uma logo?</summary><p style="margin: 10px 0 0; color: #47506B">Sim. Dá para alternar a sua logo com a de um parceiro, um produto ou um slogan, gomo a gomo.</p></details>
+<details style="border-top: 1px solid #E3D9C4; padding: 18px 0"><summary style="font-weight: 800; font-size: 18px">A cor sai igual à da minha marca?</summary><p style="margin: 10px 0 0; color: #47506B">Partimos do seu manual de marca e buscamos a cor mais próxima na lona e na tinta. Você confere na prévia.</p></details>
+<details style="border-top: 1px solid #E3D9C4; padding: 18px 0"><summary style="font-weight: 800; font-size: 18px">Como fixar na areia?</summary><p style="margin: 10px 0 0; color: #47506B">Gire a haste até enterrar bem e compacte a areia em volta. Em piso firme, use uma base.</p></details>
+<details style="border-top: 1px solid #E3D9C4; padding: 18px 0"><summary style="font-weight: 800; font-size: 18px">Aguenta vento?</summary><p style="margin: 10px 0 0; color: #47506B">Aguenta a brisa do dia a dia, com as 8 varetas de aço. Em ventania, feche e recolha.</p></details>
+<details style="border-top: 1px solid #E3D9C4; border-bottom: 1px solid #E3D9C4; padding: 18px 0"><summary style="font-weight: 800; font-size: 18px">E se eu quiser sem personalização?</summary><p style="margin: 10px 0 0; color: #47506B">Os lisos estão na loja, com compra direta. <a href="https://loja.sungap.com.br/categories/guarda-sois" style="font-weight: 700; text-decoration: underline">Ver guarda-sóis na loja</a></p></details>
+</div>
+</div>
+</section>
+
+<section id="orcamento" style="background: #E6F7FC; padding: 84px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 36px 64px">
+<div style="flex: 0.9 1 320px; min-width: 0">
+<h2 style="font-size: clamp(30px, 3.6vw, 44px)">Peça o seu orçamento</h2>
+<p style="margin: 14px 0 24px; color: #47506B">Respondemos em até 1 dia útil, por WhatsApp ou e-mail.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.9"><a href="https://wa.me/551140620224?text=Vim%20do%20site%20da%20Sungap%20e%20quero%20um%20or%C3%A7amento%20de%20guarda-sol%20personalizado" style="font-weight: 800">WhatsApp (11) 4062-0224</a><br><a href="mailto:contato@sungap.com.br" style="font-weight: 800">contato@sungap.com.br</a></p>
+<p style="margin: 14px 0 0; color: #47506B">Segunda a quinta, 9h às 18h<br>Sexta, 9h às 17h30</p>
+</div>
+<form id="fo" novalidate style="flex: 1.3 1 420px; min-width: 0; box-sizing: border-box; background: #fff; border-radius: 28px; padding: clamp(22px, 3vw, 36px); display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px">
+<p style="grid-column: 1 / -1; margin: 0; background: #FFF8EC; border-radius: 14px; padding: 14px 18px">Seu guarda-sol: <b data-resumo>Amarelo e Branco, logo em 4 gomos</b></p>
+<label style="display: block; min-width: 0; font-weight: 700">Nome<input name="nome" type="text" autocomplete="name" required style="box-sizing: border-box; display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1.5px solid #8A93AB; border-radius: 12px"></label>
+<label style="display: block; min-width: 0; font-weight: 700">WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" style="box-sizing: border-box; display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1.5px solid #8A93AB; border-radius: 12px"></label>
+<label style="display: block; min-width: 0; font-weight: 700">E-mail<input name="email" type="email" autocomplete="email" style="box-sizing: border-box; display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1.5px solid #8A93AB; border-radius: 12px"></label>
+<label style="display: block; min-width: 0; font-weight: 700">Quantidade<input name="qtd" type="text" inputmode="numeric" style="box-sizing: border-box; display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1.5px solid #8A93AB; border-radius: 12px"></label>
+<label style="grid-column: 1 / -1; display: block; min-width: 0; font-weight: 700">Onde vai usar e cidade de entrega<textarea name="uso" rows="3" style="box-sizing: border-box; display: block; width: 100%; margin-top: 6px; padding: 13px 14px; border: 1.5px solid #8A93AB; border-radius: 12px; resize: vertical"></textarea></label>
+<div aria-hidden="true" style="position:absolute;left:-9999px"><label>Não preencha<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<p id="fe" role="alert" hidden style="grid-column:1/-1;margin:0;color:#A81F23;background:#FDECEC;border-radius:12px;padding:12px 16px"></p>
+<button id="fb" type="submit" style="grid-column: 1 / -1; font-family: Fredoka, 'Fredoka R', sans-serif; font-weight: 600; font-size: 18px; background: #D42A2E; color: #fff; border: 0; border-radius: 99px; padding: 16px 28px; cursor: pointer">Pedir orçamento</button>
+</form>
+<div id="ok" hidden tabindex="-1" style="flex:1.3 1 420px;min-width:0;box-sizing:border-box;background:#fff;border-radius:28px;padding:36px"><h3 style="font-size:28px">Pedido enviado</h3><p style="margin:12px 0 22px;color:#47506B">Respondemos em até 1 dia útil. Para adiantar, mande a sua logo pelo WhatsApp.</p><a href="https://wa.me/551140620224?text=Acabei%20de%20pedir%20or%C3%A7amento%20de%20guarda-sol%20personalizado%20no%20site%20da%20Sungap" style="display:inline-block;font-family:Fredoka,sans-serif;font-weight:600;background:#25D366;color:#06331a;border-radius:99px;padding:14px 26px">Falar no WhatsApp</a></div>
+</div>
+</section>
+
+</main>
+<footer style="background: #1C2340; color: #fff; padding: 44px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px 48px; font-size: 15px">
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700"><a href="https://www.sungap.com.br/#ombrelones" style="color: #fff">Ombrelones</a><a href="https://www.sungap.com.br/#cadeiras" style="color: #fff">Cadeiras de praia</a><a href="https://www.sungap.com.br/#guarda-chuvas" style="color: #fff">Guarda-chuvas</a><a href="https://loja.sungap.com.br/" style="color: #fff">Loja</a></p>
+<p style="margin: 0; color: #C9CFE0">Empresa do Grupo Oplin · W66 Comunicação Digital LTDA · CNPJ 29.640.033/0001-88</p>
+</div>
+</footer>
+</div>
+<script>(function(){
+class C {
+  constructor(props) {
+    
+    this.state = { a: 'Amarelo', b: 'Branco', lado: 'a', n: 4 };
+  }
+  renderVals() {
+    const C = [['Amarelo','#FFC61A'],['Azul Bebê','#A9D3F0'],['Azul Celeste','#3FA9E0'],['Azul Marinho','#1B2A52'],['Azul Royal','#1F3FC4'],['Bege','#D9C3A0'],['Branco','#FFFFFF'],['Cinza','#A7ABB0'],['Cinza Chumbo','#4B4F55'],['Creme','#F3E8CC'],['Laranja','#F37A1F'],['Lilás','#B79AD6'],['Marrom Café','#4E3326'],['Preto','#17181B'],['Rosa','#F4A9BF'],['Rosa Pink','#E8287F'],['Roxo','#5D2A8C'],['Verde Abacate','#8DB52B'],['Verde Água','#8AD6C6'],['Verde Bandeira','#0B8A43'],['Verde Militar','#4F5A36'],['Vermelho','#D9252A'],['Vinho','#6E1730']];
+    const hex = {}; C.forEach((c) => { hex[c[0]] = c[1]; });
+    const { a, b, lado, n } = this.state;
+    const claro = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)); return v[0] * 0.299 + v[1] * 0.587 + v[2] * 0.114 > 150; };
+    const pt = (g, r) => { const t = (g - 90) * Math.PI / 180; return [(200 + r * Math.cos(t)).toFixed(1), (200 + r * Math.sin(t)).toFixed(1)]; };
+    const gomos = [], logos = [];
+    for (let i = 0; i < 8; i++) {
+      const g0 = i * 45 - 22.5, g1 = g0 + 45, m = i * 45;
+      const p0 = pt(g0, 194), p1 = pt(g1, 194), q = pt(m, 184), cor = hex[i % 2 ? b : a];
+      gomos.push({ d: 'M200 200 L' + p0.join(' ') + ' Q' + q.join(' ') + ' ' + p1.join(' ') + ' Z', fill: cor });
+      const tem = n === 8 || (n === 4 && i % 2 === 1) || (n === 1 && i === 0);
+      if (tem) { const l = pt(m, 138); logos.push({ x: l[0], y: l[1], t: 'rotate(' + m + ' ' + l[0] + ' ' + l[1] + ')', cor: claro(cor) ? '#1C2340' : '#FFFFFF' }); }
+    }
+    const sel = lado === 'a' ? a : b;
+    return {
+      gomos, logos,
+      lados: [['a', a], ['b', b]].map((s, i) => ({ nome: 'Cor ' + (i + 1) + ': ' + s[1], hex: hex[s[1]], on: lado === s[0], borda: lado === s[0] ? '#1A1AC8' : '#C9D6E2', pick: () => this.setState({ lado: s[0] }) })),
+      cores: C.map((c) => ({ nome: c[0], hex: c[1], on: sel === c[0], anel: sel === c[0] ? '0 0 0 3px #1A1AC8' : '0 0 0 1px #B9C0CF', pick: () => this.setState({ [lado]: c[0] }) })),
+      qtds: [[1, '1 gomo'], [4, '4 gomos'], [8, 'Todos os 8']].map((q) => ({ nome: q[1], on: n === q[0], borda: n === q[0] ? '#1A1AC8' : '#C9D6E2', fundo: n === q[0] ? '#1A1AC8' : '#FFFFFF', texto: n === q[0] ? '#FFFFFF' : '#1C2340', pick: () => this.setState({ n: q[0] }) })),
+      resumo: (a === b ? a : a + ' e ' + b) + ', logo em ' + (n === 1 ? '1 gomo' : n + ' gomos'),
+    };
+  }
+}
+
+C.prototype.setState=function(o){Object.assign(this.state,o);D()};
+var c=new C({}),T={lados:"<button type=\"button\" data-i=\"{{$i}}\" aria-pressed=\"{{s.on}}\" style=\"display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 10px; border-radius: 99px; background: #fff; color: #1C2340; font-weight: 700; cursor: pointer; border: 2px solid {{s.borda}}\"><span aria-hidden=\"true\" style=\"width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(28,35,64,.25); background: {{s.hex}}\"><\/span>{{s.nome}}<\/button>",cores:"<button type=\"button\" data-i=\"{{$i}}\" aria-label=\"{{c.nome}}\" title=\"{{c.nome}}\" aria-pressed=\"{{c.on}}\" style=\"width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer; border: 3px solid #fff; background: {{c.hex}}; box-shadow: {{c.anel}}\"><\/button>",qtds:"<button type=\"button\" data-i=\"{{$i}}\" aria-pressed=\"{{q.on}}\" style=\"min-width: 64px; min-height: 48px; padding: 8px 20px; border-radius: 99px; font-weight: 700; cursor: pointer; border: 2px solid {{q.borda}}; background: {{q.fundo}}; color: {{q.texto}}\">{{q.nome}}<\/button>"},$=function(i){return document.getElementById(i)},V;
+function D(){V=c.renderVals();
+$('gomos').innerHTML=V.gomos.map(function(g){return '<path d="'+g.d+'" fill="'+g.fill+'" stroke="#1C2340" stroke-opacity="0.18" stroke-width="1.5"/>'}).join('');
+$('logos').innerHTML=V.logos.map(function(l){return '<text x="'+l.x+'" y="'+l.y+'" transform="'+l.t+'" fill="'+l.cor+'">SUA LOGO</text>'}).join('');
+var at=document.activeElement,gp=at&&at.parentNode&&at.parentNode.id,ix=at&&at.getAttribute&&at.getAttribute('data-i');
+Object.keys(T).forEach(function(n){$(n).innerHTML=V[n].map(function(o,i){return T[n].replace(/\{\{([$\w.]+)\}\}/g,function(m,p){return p==='$i'?i:o[p.split('.').pop()]})}).join('')});
+if(T[gp]&&ix!==null)$(gp).children[ix].focus();
+document.querySelectorAll('[data-resumo]').forEach(function(e){e.textContent=V.resumo})}
+Object.keys(T).forEach(function(n){$(n).addEventListener('click',function(e){var b=e.target.closest('button');if(b)V[n][b.getAttribute('data-i')].pick()})});D();
+var f=$('fo'),e=$('fe'),b=$('fb'),N='Não consegui enviar agora. Chame no WhatsApp (11) 4062-0224.';
+function diz(t){e.textContent=t;e.hidden=!t}
+f.addEventListener('submit',function(x){x.preventDefault();diz('');var g=function(n){return f.elements[n].value.trim()};
+if(!g('nome')){diz('Informe o seu nome.');f.elements.nome.focus();return}
+if(!g('whatsapp')&&!g('email')){diz('Informe um WhatsApp ou e-mail para retorno.');f.elements.whatsapp.focus();return}
+var r=b.textContent;b.disabled=true;b.textContent='Enviando...';
+fetch('/api/orcamento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:g('nome'),whatsapp:g('whatsapp'),email:g('email'),mensagem:'Guarda-sol personalizado: '+V.resumo+'\nQuantidade: '+(g('qtd')||'não informada')+'\nUso e cidade: '+(g('uso')||'não informado'),_gotcha:g('_gotcha'),origem:location.pathname})})
+.then(function(r){return r.json().catch(function(){return{ok:r.ok}})}).then(function(r){if(r&&r.ok){f.hidden=true;f.style.display='none';$('ok').hidden=false;$('ok').focus()}else diz((r&&r.error)||N)}).catch(function(){diz(N)}).finally(function(){b.disabled=false;b.textContent=r})});
+})();</script></body></html>
