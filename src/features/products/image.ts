@@ -6,6 +6,24 @@ export type ProductImageUsage = 'card' | 'detail' | 'thumbnail';
 
 export const PRODUCT_IMAGE_WIDTHS = [128, 384, 768, 1024] as const;
 
+/**
+ * Larguras que a rota /images/<chave>?w= aceita (fotos leves feitas pela própria
+ * loja, sem domínio separado para o R2). Lista fechada: a conta gratuita permite
+ * 5.000 conversões por mês e um endereço livre deixaria qualquer um gastá-las.
+ */
+export const LOCAL_IMAGE_WIDTHS = [128, 384, 512, 768, 1024] as const;
+
+/** Chave no R2 da cópia leve de uma foto. Nunca começa por products/ ou media/. */
+export function localVariantKey(imageKey: string, width: number): string {
+  return `leve/${width}/${imageKey}.webp`;
+}
+
+/** Largura pedida, ou null quando a foto deve sair como foi enviada. */
+export function localVariantWidth(imageKey: string, requested: string | null): number | null {
+  if (!requested || !TRANSFORMABLE_KEY.test(imageKey) || /\.(?:gif|svg)$/i.test(imageKey)) return null;
+  return LOCAL_IMAGE_WIDTHS.find((width) => String(width) === requested) ?? null;
+}
+
 const USAGE_DEFAULTS: Record<
   ProductImageUsage,
   { fallbackWidth: (typeof PRODUCT_IMAGE_WIDTHS)[number]; sizes: string }
@@ -132,6 +150,14 @@ export function productImageSources(
 ): ProductImageSources {
   const baseUrl = options.baseUrl ?? '';
   const original = productImageUrl(imageKey, baseUrl);
+  if (imageKey && !baseUrl && localVariantWidth(imageKey, '384')) {
+    const defaults = USAGE_DEFAULTS[options.usage ?? 'card'];
+    return {
+      src: original,
+      srcset: LOCAL_IMAGE_WIDTHS.map((width) => `${original}?w=${width} ${width}w`).join(', '),
+      sizes: options.sizes ?? defaults.sizes,
+    };
+  }
   if (!imageKey || options.delivery !== 'cloudflare' || !baseUrl) {
     return { src: original };
   }

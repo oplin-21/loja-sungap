@@ -87,9 +87,10 @@
 			"bucket_name": "loja-sungap-arquivos","preview_bucket_name": "loja-sungap-arquivos"
 		}
 	],
+	// Fotos leves da loja (src/pages/images/[...key].ts): até 5.000 conversões grátis por mês.
+	"images": { "binding": "IMAGES" },
 	// Optional integrations — uncomment + redeploy to enable (see README → Search,
 	// Settings). Each is just a binding; the code checks for it and falls back.
-	//   "images": { "binding": "IMAGES" },
 	//   "ai": { "binding": "AI" },
 	//   "vectorize": [{ "binding": "VECTORIZE", "index_name": "minshop-products" }],
 	//   "send_email": [{ "name": "EMAIL" }],

@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { getStorage } from '../../features/storage';
+import { localVariantKey, localVariantWidth } from '../../features/products/image';
 
 export const prerender = false;
 
@@ -25,13 +27,49 @@ export const GET: APIRoute = async ({ params, request, locals }) => {
     if (hit) return hit;
   }
 
-  const obj = await getStorage().get(key);
+  const storage = getStorage();
+  const width = localVariantWidth(key, new URL(request.url).searchParams.get('w'));
+
+  // Cópia leve já pronta no R2: cada foto é convertida uma vez só por largura.
+  const light = width ? await storage.get(localVariantKey(key, width)) : null;
+  const obj = light ?? (await storage.get(key));
   if (!obj) return new Response('Not found', { status: 404 });
+
+  if (width && !light && env.IMAGES) {
+    try {
+      const out = await env.IMAGES.input(obj.body)
+        .transform({ width, fit: 'scale-down' })
+        .output({ format: 'image/webp', quality: 82 });
+      const bytes = await out.response().arrayBuffer();
+      if (bytes.byteLength === 0) throw new Error('empty transform');
+      const save = storage.put(localVariantKey(key, width), bytes, 'image/webp');
+      if (locals.cfContext) locals.cfContext.waitUntil(save);
+      else await save;
+      const converted = new Response(bytes, {
+        headers: { 'content-type': 'image/webp', 'cache-control': IMMUTABLE },
+      });
+      if (cache && locals.cfContext) {
+        locals.cfContext.waitUntil(cache.put(request, converted.clone()));
+      }
+      return converted;
+    } catch (error) {
+      console.error(
+        JSON.stringify({ event: 'image_light_failed', key, width, message: String(error) }),
+      );
+      // O corpo já foi consumido pela tentativa: lê de novo e entrega a original,
+      // sem guardar por um ano a versão pesada no endereço da leve.
+      const original = await storage.get(key);
+      if (!original) return new Response('Not found', { status: 404 });
+      return new Response(original.body, {
+        headers: { 'content-type': original.contentType, 'cache-control': 'public, max-age=300' },
+      });
+    }
+  }
 
   const response = new Response(obj.body, {
     headers: {
       'content-type': obj.contentType,
-      'cache-control': IMMUTABLE,
+      'cache-control': width && !light ? 'public, max-age=300' : IMMUTABLE,
     },
   });
 

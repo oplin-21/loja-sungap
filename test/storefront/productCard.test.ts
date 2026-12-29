@@ -68,11 +68,11 @@ describe('buildProductCard', () => {
     expect(Object.values(card)).not.toContain(7);
   });
 
-  it('resolves original delivery to a plain URL with no ladder', () => {
+  it('resolves original delivery to the stored photo plus the store\'s own light copies', () => {
     const { image } = cardFor(product(), { delivery: 'original' });
 
     expect(image.src).toBe('/images/media/sample-tee.jpg');
-    expect(image.srcset).toBeUndefined();
+    expect(image.srcset).toContain('/images/media/sample-tee.jpg?w=384 384w');
   });
 
   it('resolves cloudflare delivery into a real srcset', () => {

@@ -20,7 +20,7 @@ interface CacheStorage {
 // Minimal shape of the Cloudflare Images binding — just what optimizeUpload uses.
 interface ImagesBindingMin {
   input(stream: ReadableStream): {
-    transform(opts: { width?: number; height?: number }): {
+    transform(opts: { width?: number; height?: number; fit?: 'scale-down' }): {
       output(opts: { format: string; quality?: number }): Promise<{ response(): Response }>;
     };
   };

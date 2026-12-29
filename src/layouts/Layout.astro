@@ -93,13 +93,27 @@ const shell = buildShellModel({
   <head>
     <meta charset="utf-8" />
     {/* Google Analytics: medição própria da loja + medição "Oplin GA4 - Todos". */}
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-0KDE85SXZC"></script>
+    {/* O contador só carrega 2,5 s depois da página pronta, ou no primeiro toque, para não
+        atrasar a abertura. As medições feitas antes ficam na fila (dataLayer) e não se perdem. */}
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-0KDE85SXZC');
       gtag('config', 'G-FKXLS3RTVC');
+      (function(){
+        var feito = false, ev = ['pointerdown','touchstart','keydown','scroll'];
+        function ir(){
+          if (feito) return; feito = true;
+          ev.forEach(function(n){ removeEventListener(n, ir); });
+          var s = document.createElement('script'); s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0KDE85SXZC';
+          document.head.appendChild(s);
+        }
+        ev.forEach(function(n){ addEventListener(n, ir, { passive: true }); });
+        if (document.readyState === 'complete') setTimeout(ir, 2500);
+        else addEventListener('load', function(){ setTimeout(ir, 2500); });
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Fontes da identidade Sungap (sungap.com.br): Poppins nos títulos, Manrope no texto. */}

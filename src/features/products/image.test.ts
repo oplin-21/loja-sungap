@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
+  LOCAL_IMAGE_WIDTHS,
+  localVariantKey,
+  localVariantWidth,
   onDemandImageDeliveryAvailable,
   productEmailImageUrl,
   productImageSources,
@@ -32,6 +35,27 @@ describe('productImageSources', () => {
         usage: 'detail',
       }),
     ).toEqual({ src: 'https://images.example.com/products/abc.png' });
+  });
+
+  it('oferece as fotos leves da própria loja quando não há domínio separado', () => {
+    const sources = productImageSources('products/olist-abc.png', { usage: 'card' });
+    expect(sources.src).toBe('/images/products/olist-abc.png');
+    expect(sources.srcset).toBe(
+      LOCAL_IMAGE_WIDTHS.map((w) => `/images/products/olist-abc.png?w=${w} ${w}w`).join(', '),
+    );
+    expect(sources.sizes).toContain('384px');
+    expect(productImageSources(null)).toEqual({ src: '/placeholder.png' });
+    expect(productImageSources('products/anim.gif').srcset).toBeUndefined();
+  });
+
+  it('só converte larguras da lista e chaves de foto da loja', () => {
+    expect(localVariantWidth('products/a.png', '384')).toBe(384);
+    for (const w of [null, '', '385', '0384', '384.0', '99999', 'x']) {
+      expect(localVariantWidth('products/a.png', w)).toBeNull();
+    }
+    expect(localVariantWidth('leve/384/products/a.png.webp', '384')).toBeNull();
+    expect(localVariantWidth('products/a.gif', '384')).toBeNull();
+    expect(localVariantKey('products/a.png', 384)).toBe('leve/384/products/a.png.webp');
   });
 
   it('builds the bounded responsive ladder with a legacy cache revision', () => {
