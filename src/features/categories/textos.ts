@@ -5,10 +5,13 @@ export interface TextoCategoria {
   h1: string;
   intro: string;
   blocos: { titulo: string; texto: string }[];
+  /** Página da Sungap para pedir este produto com logo. */
+  personalizado?: string;
 }
 
 const TEXTOS: Record<string, TextoCategoria> = {
   'ombrelone-solasol': {
+    personalizado: 'https://www.sungap.com.br/ombrelone-personalizado/',
     titulo: 'Ombrelone de Madeira 2,40 m e 3,00 m | Loja Sungap',
     descricao: 'Ombrelone Solasol de madeira com lona e proteção UV, com ou sem abas, em 2,40 m e 3,00 m. Direto da fábrica, com entrega em todo o Brasil.',
     h1: 'Ombrelone Solasol',
@@ -20,6 +23,7 @@ const TEXTOS: Record<string, TextoCategoria> = {
     ],
   },
   'guarda-sois': {
+    personalizado: 'https://www.sungap.com.br/guarda-sol-personalizado/',
     titulo: 'Guarda-Sol Ultrafort 1,60 m e 2,00 m | Loja Sungap',
     descricao: 'Guarda-sol Ultrafort nos tamanhos 160 e 200, direto da fábrica Sungap. Escolha a cor, calcule o frete e receba em todo o Brasil.',
     h1: 'Guarda-sol',
@@ -27,6 +31,18 @@ const TEXTOS: Record<string, TextoCategoria> = {
     blocos: [
       { titulo: 'Qual tamanho escolher', texto: 'O Ultrafort 160 é o menor, mais prático de levar. O Ultrafort 200 cobre uma área maior, para quem quer mais sombra para cadeiras e bolsas.' },
       { titulo: 'Como deixar firme', texto: 'Na areia, enterre bem a haste e incline a cobertura contra o vento. No piso, use uma base com água ou areia. Em ventania, feche o guarda-sol.' },
+    ],
+  },
+  'guarda-chuvas': {
+    personalizado: 'https://www.sungap.com.br/guarda-chuva-personalizado/',
+    titulo: 'Guarda-Chuva Grande 1,20 m, 1,40 m e 1,60 m | Loja Sungap',
+    descricao: 'Guarda-chuva grande para uma ou duas pessoas, com cabo curvo automático ou cabo reto. Escolha a cor, calcule o frete e receba em todo o Brasil.',
+    h1: 'Guarda-chuva',
+    intro: 'Guarda-chuvas grandes, de cabo curvo com abertura automática ou de cabo reto anatômico.',
+    blocos: [
+      { titulo: 'Como ler o tamanho', texto: 'O número do modelo é medido pela curva da cobertura. De ponta a ponta, o MayPromo 120 tem 1,05 m, o Startpromo 140 tem 1,20 m, o Ultrafort 140 tem 1,30 m e o Ultrafort 160 tem 1,40 m.' },
+      { titulo: 'Qual escolher', texto: 'O MayPromo 120 é leve, tem cabo curvo e abre com um botão. O Startpromo 140 também é leve, com cabo reto. O Ultrafort é mais robusto e cobre mais: bom para duas pessoas, portaria e campo.' },
+      { titulo: 'Como conservar', texto: 'Deixe secar aberto antes de guardar. Limpe com pano úmido e sabão neutro.' },
     ],
   },
   base: {

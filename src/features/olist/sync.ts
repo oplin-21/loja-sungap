@@ -237,7 +237,9 @@ async function gravarProduto(db: D1Database, bucket: R2Bucket, p: Record<string,
   const precoCents = reaisParaCentavos(
     p.preco_promocional && Number(p.preco_promocional) > 0 ? p.preco_promocional : p.preco,
   );
-  const descricao = htmlParaMarkdown(String(p.descricao_complementar ?? '') || String(p.obs ?? ''));
+  // O campo "obs" do Olist é anotação interna (já guardou preço de compra): nunca vai para a loja.
+  // Sem descrição no Olist, fica valendo a que estiver escrita na loja.
+  const descricao = htmlParaMarkdown(String(p.descricao_complementar ?? ''));
   const pesoKg = numeroOuNulo(p.peso_bruto) ?? numeroOuNulo(p.peso_liquido);
   const pesoGramas = pesoKg ? Math.round(pesoKg * 1000) : null;
   const variacoes = (p.variacoes as { variacao: Record<string, unknown> }[] | '' | undefined) || [];
@@ -260,7 +262,7 @@ async function gravarProduto(db: D1Database, bucket: R2Bucket, p: Record<string,
     productId = existente.id;
     await db
       .prepare(
-        `UPDATE products SET name = ?, description = ?, price_cents = ?, currency = ?, weight_grams = ?, sku = ?,
+        `UPDATE products SET name = ?, description = COALESCE(NULLIF(?, ''), description), price_cents = ?, currency = ?, weight_grams = ?, sku = ?,
            gtin = ?, brand = ?, length_cm = ?, width_cm = ?, height_cm = ?, variant_label = ?,
            active = ?, olist_synced_at = datetime('now')
          WHERE id = ?`,
