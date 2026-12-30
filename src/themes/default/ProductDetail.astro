@@ -37,6 +37,8 @@ interface Props {
 
 const { model, purchase, avaliacoes, pix = 0, pixPreco = '', whatsapp } = Astro.props;
 const estrelas = (n: number) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+// Marcas de terceiros que a loja revende: sem o selo "Direto da fábrica".
+const revenda = /maypromo|startpromo|nautika/i.test(model.name);
 const temComentarios = (avaliacoes?.total ?? 0) > 0;
 const waTexto = encodeURIComponent(`Olá! Tenho uma dúvida sobre: ${model.name}`);
 ---
@@ -83,7 +85,7 @@ const waTexto = encodeURIComponent(`Olá! Tenho uma dúvida sobre: ${model.name}
     }
 
     <div class="flex items-center justify-between gap-3">
-      <span class="text-xs font-bold uppercase tracking-widest">Sungap</span>
+      <span class="text-xs font-bold uppercase tracking-widest">{revenda ? '' : 'Sungap'}</span>
       {temComentarios && (
         <a href="#abas" class="text-sm text-muted hover:text-brand">
           <span class="tracking-wider text-[#f5a400]">{estrelas(avaliacoes!.media)}</span>
@@ -140,7 +142,7 @@ const waTexto = encodeURIComponent(`Olá! Tenho uma dúvida sobre: ${model.name}
 
     <ul class="mt-6 grid max-w-md grid-cols-2 gap-2 text-xs font-semibold">
       <li class="flex items-center gap-2 rounded-lg bg-[#f2f4fa] p-2.5"><span class="text-base" aria-hidden="true">🚚</span>Entrega em todo o Brasil</li>
-      <li class="flex items-center gap-2 rounded-lg bg-[#f2f4fa] p-2.5"><span class="text-base" aria-hidden="true">🏭</span>Direto da fábrica</li>
+      <li class="flex items-center gap-2 rounded-lg bg-[#f2f4fa] p-2.5"><span class="text-base" aria-hidden="true">{revenda ? '💬' : '🏭'}</span>{revenda ? 'Atendimento no WhatsApp' : 'Direto da fábrica'}</li>
       <li class="flex items-center gap-2 rounded-lg bg-[#f2f4fa] p-2.5"><span class="text-base" aria-hidden="true">🔒</span>Compra segura</li>
       <li class="flex items-center gap-2 rounded-lg bg-[#f2f4fa] p-2.5"><span class="text-base" aria-hidden="true">↩️</span>7 dias para desistir</li>
     </ul>
